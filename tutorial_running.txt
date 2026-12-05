@@ -1,0 +1,99 @@
+# Panduan Menjalankan Project: Analisis Efisiensi Binary Search (Iteratif vs. Rekursif) pada Data Cuaca Harian
+
+## 1. Prasyarat Sistem (Prerequisites)
+Sebelum menjalankan project, pastikan perangkat Anda sudah terinstal:
+- **Python** (versi 3.8 atau lebih baru) -> Cek dengan perintah: `python --version`
+- **pip** (Python package manager) -> Cek dengan perintah: `pip --version`
+- **Git** (untuk menyalin repository dari GitHub) -> Cek dengan perintah: `git --version`
+
+---
+
+## 2. Struktur Folder Project
+Pastikan susunan file dan folder di dalam project tersusun sebagai berikut agar dataset terbaca dengan benar:
+
+```text
+nama-repository-anda/
+├── app.py
+└── Dataset_Sudah_Disortir/
+    └── weather_clean_sorted.csv
+```
+
+*(Catatan: Jika di dalam `app.py` variabel `DATASET_DIR` masih menggunakan path lokal seperti `D:\Kuliah\...`, ubah terlebih dahulu menjadi path relatif `DATASET_DIR = "Dataset_Sudah_Disortir"` sebelum di-upload ke GitHub agar bisa dijalankan di komputer lain).*
+
+---
+
+## 3. Langkah-Langkah Instalasi dan Menjalankan Aplikasi
+
+### Langkah 1: Salin (Clone) Project dari GitHub
+1. Buka terminal (Command Prompt / PowerShell / Git Bash / Terminal VS Code).
+2. Arahkan terminal ke direktori tempat Anda ingin menyimpan project, misalnya:
+   ```bash
+   cd Documents
+   ```
+3. Jalankan perintah `git clone` menggunakan URL repository GitHub Anda:
+   ```bash
+   git clone [https://github.com/username-anda/nama-repository-anda.git](https://github.com/username-anda/nama-repository-anda.git)
+   ```
+   *(Alternatif jika tidak menggunakan Git: buka halaman repository di GitHub -> klik tombol hijau **Code** -> pilih **Download ZIP** -> ekstrak file ZIP tersebut).*
+4. Masuk ke dalam folder hasil clone/ekstrak:
+   ```bash
+   cd nama-repository-anda
+   ```
+
+### Langkah 2: Membuat dan Mengaktifkan Virtual Environment (Opsional namun Disarankan)
+Agar library tidak bentrok dengan project Python lain, buat virtual environment:
+1. Buat virtual environment bernama `venv`:
+   ```bash
+   python -m venv venv
+   ```
+2. Aktifkan virtual environment:
+   - **Windows (CMD / PowerShell):**
+     ```bash
+     venv\Scripts\activate
+     ```
+   - **macOS / Linux:**
+     ```bash
+     source venv/bin/activate
+     ```
+
+### Langkah 3: Instalasi Library (Dependencies)
+Instal seluruh pustaka Python yang diperlukan oleh aplikasi dengan menjalankan perintah berikut:
+```bash
+pip install streamlit pandas matplotlib
+```
+
+### Langkah 4: Pastikan Dataset Tersedia
+Pastikan folder `Dataset_Sudah_Disortir` yang berisi file `weather_clean_sorted.csv` sudah berada di dalam folder utama project (sejajar dengan file `app.py`).
+
+### Langkah 5: Menjalankan Aplikasi Web
+1. Jalankan server lokal Streamlit melalui terminal:
+   ```bash
+   streamlit run app.py
+   ```
+2. Tunggu beberapa detik hingga muncul pesan `You can now view your Streamlit app in your browser.`
+3. Aplikasi akan otomatis terbuka di browser default Anda pada alamat:
+   ```text
+   http://localhost:8501
+   ```
+   *(Jika tidak terbuka otomatis, salin dan tempel alamat URL tersebut ke browser Anda).*
+
+---
+
+## 4. Cara Menggunakan Aplikasi untuk Pengujian
+1. **Pilih Mode Algoritma** pada panel sebelah kiri (*Sidebar*):
+   - *Perbandingan Keduanya (Iteratif & Rekursif)*
+   - *Hanya Binary Search Iteratif*
+   - *Hanya Binary Search Rekursif*
+2. **Pilih Skenario Pengujian**:
+   - **Worst Case**: Mencari nilai suhu `-999.0°C` (tidak ada dalam dataset) untuk menguji kompleksitas maksimum $O(\log_2 n)$.
+   - **Best Case**: Mencari nilai suhu tepat di indeks tengah array (`mid`) untuk menguji kompleksitas minimum $\Omega(1)$.
+   - **Target Manual**: Memasukkan angka suhu tertentu secara bebas.
+3. **Atur Variasi Ukuran Input ($n$)** dan **Jumlah Pengulangan Query** (default `10.000x` agar waktu eksekusi dalam mikrodetik terbaca akurat).
+4. **Lihat Hasil & Unduh Laporan**:
+   - Hasil perbandingan waktu eksekusi tampil otomatis pada **Tabel Hasil Pengujian** dan **Grafik Perbandingan Running Time**.
+   - Klik tombol **Unduh Tabel Hasil (.CSV)** atau **Unduh Grafik (.PNG)** untuk menyimpan bukti pengujian ke dalam laporan.
+
+---
+
+## 5. Menghentikan Aplikasi
+Untuk menghentikan server Streamlit setelah selesai digunakan, kembali ke terminal lalu tekan tombol **`Ctrl + C`**.
