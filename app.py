@@ -13,8 +13,9 @@ st.set_page_config(
     layout="wide"
 )
 
-# Path folder dataset Anda (gunakan awalan r agar \T pada \Tugas & \Tubes aman)
-DATASET_DIR = r"D:\Kuliah\Tugas Kuliah Semester 5\AKA\Tubes AKA\Source Code\Dataset_Sudah_Disortir"
+# Path folder dataset relatif terhadap lokasi app.py (berjalan di lokal maupun Streamlit Cloud)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATASET_DIR = os.path.join(BASE_DIR, "Dataset_Sudah_Disortir")
 
 # ==========================================
 # FUNGSI LOAD DATASET DARI FOLDER LOKAL
@@ -32,7 +33,7 @@ def load_weather_data():
             target_file = preferred
         else:
             # Ambil file .csv pertama yang ditemukan di dalam folder Dataset_Sudah_Disortir
-            csv_files = glob.glob(os.path.join(DATASET_DIR, "*.csv"))
+            csv_files = sorted(glob.glob(os.path.join(DATASET_DIR, "*.csv")))
             if csv_files:
                 target_file = csv_files[0]
 
